@@ -50,5 +50,5 @@ def get_regularizer_options(config, current_epoch):
 
 def load_config(config_file):
     with open(config_file, "r") as f:
-        config = yaml.load(f, Loader=Loader)
+        config = yaml.safe_load(f)
     return config
