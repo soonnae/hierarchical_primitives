@@ -37,7 +37,7 @@ class NetworkBuilder(object):
     @classmethod
     def from_yaml_file(cls, filepath):
         with open(filepath, "r") as f:
-            config = yaml.load(f, Loader=Loader)
+            config = yaml.safe_load(f)
         return cls(config)
 
     @property
