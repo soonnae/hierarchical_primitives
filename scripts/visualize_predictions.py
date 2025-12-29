@@ -4,7 +4,7 @@
 """
 import argparse
 import os
-import pickle
+import json
 import sys
 
 import torch
@@ -197,8 +197,8 @@ def main(argv):
         #plt.close()
 
         renderables, active_prims = get_renderables(y_hat, args)
-        with open(os.path.join(args.output_directory, "renderables.pkl"), "wb") as f:
-            pickle.dump(renderables, f)
+        with open(os.path.join(args.output_directory, "renderables.json"), "w") as f:
+            json.dump(renderables, f)
         print(active_prims)
 
         behaviours = [
